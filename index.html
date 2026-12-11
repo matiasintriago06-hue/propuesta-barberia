@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cocnail & Barbershots · Propuesta de página web</title>
+<style>
+  :root {
+    --azul: #b8862f;
+    --azul-osc: #1b1b1f;
+    --celeste: #2a2a31;
+    --crema: #f6f3ee;
+    --rosa: #b8862f;
+    --texto: #23303d;
+    --suave: #5e6b78;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--texto);
+    background: var(--crema);
+    line-height: 1.55;
+  }
+  .aviso {
+    background: #fff4c2;
+    color: #5c4a00;
+    font-size: 13px;
+    text-align: center;
+    padding: 8px 12px;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(255, 250, 243, 0.95);
+    backdrop-filter: blur(6px);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 20px;
+    border-bottom: 1px solid #f0e6d8;
+  }
+  .marca { font-weight: 800; color: var(--azul); letter-spacing: 0.3px; }
+  nav .links a { color: var(--texto); text-decoration: none; margin-left: 14px; font-size: 14px; }
+  header {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,0.18) 0 60px, transparent 61px),
+      radial-gradient(circle at 85% 30%, rgba(255,255,255,0.12) 0 90px, transparent 91px),
+      linear-gradient(150deg, var(--azul-osc), var(--azul) 70%);
+    color: #fff;
+    text-align: center;
+    padding: 56px 20px 72px;
+  }
+  .caja-azul {
+    width: 110px; height: 80px; margin: 0 auto 18px;
+    background: #fff; border-radius: 10px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+  }
+  .caja-azul::before {
+    content: ""; position: absolute; left: 50%; top: -10px;
+    width: 14px; height: 100px; background: var(--rosa);
+    transform: translateX(-50%); border-radius: 4px; z-index: -1;
+  }
+  h1 { margin: 0 0 8px; font-size: 34px; }
+  .lema { max-width: 460px; margin: 0 auto 26px; font-size: 17px; opacity: 0.95; }
+  .botones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; border: 0; cursor: pointer;
+    padding: 12px 22px; border-radius: 999px;
+    text-decoration: none; font-weight: 700; font-size: 15px;
+  }
+  .btn-wsp { background: #25d366; color: #fff; }
+  .btn-blanco { background: #fff; color: var(--azul); }
+  .btn-azul { background: var(--azul); color: #fff; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 20px 40px; }
+  section { margin: 44px 0; }
+  h2 { color: var(--azul); font-size: 26px; margin: 0 0 6px; }
+  .sub { color: var(--suave); margin: 0 0 18px; }
+  .sellos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: -36px; }
+  .sello {
+    background: #fff; border-radius: 16px; padding: 16px; text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  }
+  .sello b { display: block; font-size: 22px; color: var(--azul); }
+  .productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .producto { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .foto {
+    height: 140px; display: flex; align-items: center; justify-content: center;
+    font-size: 56px; background: var(--celeste); position: relative;
+  }
+  .foto small {
+    position: absolute; bottom: 6px; right: 8px;
+    font-size: 11px; color: var(--suave); background: rgba(255,255,255,0.8);
+    padding: 2px 6px; border-radius: 6px;
+  }
+  .producto .txt { padding: 14px 16px 18px; }
+  .producto h3 { margin: 0 0 4px; font-size: 18px; }
+  .producto p { margin: 0; color: var(--suave); font-size: 14px; }
+  .precio { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--rosa); font-size: 14px; }
+  .pedido { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.10); }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  label { font-size: 13px; color: var(--suave); display: block; margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid #d9e2ec; border-radius: 10px;
+    font: inherit; background: #fbfdff;
+  }
+  textarea { min-height: 70px; resize: vertical; }
+  .ancho { grid-column: 1 / -1; }
+  #vista {
+    display: none; margin-top: 16px; background: #dcf8c6; border-radius: 12px;
+    padding: 14px; white-space: pre-line; font-size: 15px;
+  }
+  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .tarjeta { background: #fff; border-radius: 16px; padding: 18px; }
+  .tarjeta h3 { margin-top: 0; color: var(--azul); }
+  .horario td { padding: 2px 10px 2px 0; }
+  footer { background: var(--azul-osc); color: #dbe7f7; text-align: center; font-size: 13px; padding: 26px 20px 70px; }
+  .flotante {
+    position: fixed; right: 16px; bottom: 16px; z-index: 6;
+    background: #25d366; color: #fff; width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 27px;
+    text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso">Propuesta de diseño de ejemplo preparada por Gabriel. No es la página oficial de Cocnail &amp; Barbershots.</div>
+<nav>
+  <span class="marca">Cocnail &amp; Barbershots</span>
+  <span class="links"><a href="#servicios">Servicios</a><a href="#pedido">Reservar</a><a href="#local">Local</a></span>
+</nav>
+<header>
+  <div class="caja-azul">💈</div>
+  <h1>Cocnail &amp; Barbershots</h1>
+  <p class="lema">Cortes, barba y buen ambiente en el Valle. Reserva tu turno desde el celular y llega directo a la silla.</p>
+  <div class="botones">
+    <a class="btn btn-blanco" href="#servicios">Ver servicios</a>
+    <a class="btn btn-wsp" href="#pedido">Reservar por WhatsApp</a>
+  </div>
+</header>
+<main>
+  <div class="sellos">
+    <div class="sello"><b>+260</b>reseñas en Google</div>
+    <div class="sello"><b>Sin esperar</b>reserva tu hora</div>
+    <div class="sello"><b>Valle de los Chillos</b>cerca de ti</div>
+  </div>
+  <section id="servicios">
+    <h2>Servicios</h2>
+    <p class="sub">Elige el tuyo y aparta la hora.</p>
+    <div class="productos">
+      <div class="producto"><div class="foto">✂️<small>foto del local</small></div><div class="txt"><h3>Corte clásico</h3><p>Tijera y máquina, como te gusta.</p><span class="precio">$ precio</span></div></div>
+      <div class="producto"><div class="foto">💈<small>foto del local</small></div><div class="txt"><h3>Fade / degradado</h3><p>Low, mid o high, con diseño si quieres.</p><span class="precio">$ precio</span></div></div>
+      <div class="producto"><div class="foto">🧔<small>foto del local</small></div><div class="txt"><h3>Barba</h3><p>Perfilado y toalla caliente.</p><span class="precio">$ precio</span></div></div>
+      <div class="producto"><div class="foto">⭐<small>foto del local</small></div><div class="txt"><h3>Combo corte + barba</h3><p>El servicio completo.</p><span class="precio">$ precio</span></div></div>
+    </div>
+  </section>
+  <section id="pedido" class="pedido">
+    <h2>Reserva tu turno</h2>
+    <p class="sub">Llena esto y la reserva le llega lista por WhatsApp a la barbería.</p>
+    <form id="form">
+      <div><label for="nombre">Tu nombre</label><input id="nombre" placeholder="Ej. Kevin"></div>
+      <div><label for="fecha">¿Qué día?</label><input id="fecha" type="date"></div>
+      <div><label for="tipo">Servicio</label><select id="tipo"><option>Corte clásico</option><option>Fade / degradado</option><option>Barba</option><option>Combo corte + barba</option></select></div>
+      <div><label for="personas">Hora</label><select id="personas"><option>Mañana</option><option>Mediodía</option><option>Tarde</option><option>Noche</option></select></div>
+      <div class="ancho"><label for="detalle">Detalle</label><textarea id="detalle" placeholder="Ej. quiero un mid fade con raya"></textarea></div>
+      <div class="ancho"><button class="btn btn-azul" type="submit">Ver mi reserva</button></div>
+    </form>
+    <div id="vista"></div>
+  </section>
+  <section id="local" class="info">
+    <div class="tarjeta"><h3>📍 Local</h3><p>Valle de los Chillos.</p><p><a href="#">Abrir en Google Maps</a></p></div>
+    <div class="tarjeta"><h3>🕗 Horario</h3><p>Aquí va el horario de la barbería.</p></div>
+    <div class="tarjeta"><h3>📸 Trabajos</h3><p>Aquí iría una galería con fotos de los cortes.</p></div>
+  </section>
+</main>
+<footer>Cocnail &amp; Barbershots · Diseño de muestra por Gabriel, estudiante de la ESPE.</footer>
+<a class="flotante" href="#pedido" aria-label="WhatsApp">💬</a>
+
+<script>
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value || "(sin llenar)"; };
+    var texto = "Hola, quiero reservar un turno:\n" +
+      "Nombre: " + v("nombre") + "\n" + "Fecha: " + v("fecha") + "\n" +
+      "Servicio: " + v("tipo") + "\n" + "Hora: " + v("personas") + "\n" + "Detalle: " + v("detalle");
+    var vista = document.getElementById("vista");
+    vista.style.display = "block";
+    vista.textContent = "Así le llegaría el pedido a la barbería por WhatsApp:\n\n" + texto;
+  });
+</script>
+</body>
+</html>
